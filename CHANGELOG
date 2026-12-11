@@ -1,5 +1,17 @@
 # eodhd/CHANGELOG
 
+## 20261210
+
+0.21.0: Rename Eodhd::Fundamentals.all to .find, since it returns one Fundamentals rather than a list.
+
+1. /Eodhd::Fundamentals.all/Eodhd::Fundamentals.find/
+2. + Eodhd::Fundamentals.all: Deprecated, warning and calling .find.
+3. ~ Eodhd#fundamentals: Calls Eodhd::Fundamentals.find.
+4. ~ test/Eodhd/Fundamentals_test.rb: /.all/.find/; + tests that the deprecated .all warns, naming its caller, and returns an Eodhd::Fundamentals.
+5. ~ test/eodhd_test.rb: The #fundamentals test names .find.
+6. ~ Eodhd::VERSION: /0.20.1/0.21.0/
+
+
 ## 20261025
 
 0.20.1: ~ eodhd.gemspec, eodhd.rb.gemspec: Write a custom spec.description, rather than repeating spec.summary.

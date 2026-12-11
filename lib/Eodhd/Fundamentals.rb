@@ -18,8 +18,13 @@ require_relative './Fundamentals/Valuation'
 class Eodhd
   class Fundamentals
     class << self
-      def all(client: nil, api_token: nil, exchange_code:, symbol:, filter: nil)
+      def find(client: nil, api_token: nil, exchange_code:, symbol:, filter: nil)
         load(client: client, api_token: api_token, exchange_code: exchange_code, symbol: symbol, filter: filter)
+      end
+
+      def all(client: nil, api_token: nil, exchange_code:, symbol:, filter: nil)
+        warn("Eodhd::Fundamentals.all is deprecated: use Eodhd::Fundamentals.find.", uplevel: 1)
+        find(client: client, api_token: api_token, exchange_code: exchange_code, symbol: symbol, filter: filter)
       end
 
       private

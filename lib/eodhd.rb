@@ -41,7 +41,7 @@ class Eodhd
   def fundamentals(exchange: nil, exchange_code: nil, exchange_symbol: nil, symbol: nil, filter: nil)
     exchange_code ||= exchange&.code
     symbol ||= exchange_symbol&.code
-    Eodhd::Fundamentals.all(api_token: @api_token, exchange_code: exchange_code, symbol: symbol, filter: filter)
+    Eodhd::Fundamentals.find(api_token: @api_token, exchange_code: exchange_code, symbol: symbol, filter: filter)
   end
 
   def us_trade_stream(symbols)

@@ -62,7 +62,7 @@ describe Eodhd do
   end
 
   describe "#fundamentals" do
-    it "delegates to Eodhd::Fundamentals.all" do
+    it "delegates to Eodhd::Fundamentals.find" do
       VCR.use_cassette('eodhd_fundamentals') do
         fundamental_data = eodhd.fundamentals(exchange_code: 'US', symbol: 'AAPL')
         _(fundamental_data).must_be_kind_of(Eodhd::Fundamentals)

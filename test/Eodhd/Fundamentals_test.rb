@@ -4,9 +4,9 @@ require_relative '../helper'
 
 describe Eodhd::Fundamentals do
   let(:api_token){ENV.fetch('EODHD_API_TOKEN', '<API_TOKEN>')}
-  let(:fd){Eodhd::Fundamentals.all(api_token: api_token, exchange_code: 'US', symbol: 'AAPL')}
+  let(:fd){Eodhd::Fundamentals.find(api_token: api_token, exchange_code: 'US', symbol: 'AAPL')}
 
-  describe ".all" do
+  describe ".find" do
     it "returns an Eodhd::Fundamentals object" do
       VCR.use_cassette('fundamentals_aapl') do
         _(fd).must_be_kind_of(Eodhd::Fundamentals)
@@ -136,8 +136,8 @@ describe Eodhd::Fundamentals do
     end
   end
 
-  describe ".all with an ASX symbol" do
-    let(:fd){Eodhd::Fundamentals.all(api_token: api_token, exchange_code: 'AU', symbol: 'CBA')}
+  describe ".find with an ASX symbol" do
+    let(:fd){Eodhd::Fundamentals.find(api_token: api_token, exchange_code: 'AU', symbol: 'CBA')}
 
     it "wraps a real AU fundamentals payload into the same typed objects" do
       VCR.use_cassette('fundamentals_cba_au') do
@@ -157,6 +157,24 @@ describe Eodhd::Fundamentals do
         _(fd.holders.institutions).must_be_kind_of(Array)
         _(fd.insider_transactions).must_be_kind_of(Array)
         _(fd.outstanding_shares).must_be_kind_of(Eodhd::Fundamentals::OutstandingShares)
+      end
+    end
+  end
+
+  describe ".all" do
+    it "warns, naming its caller, that it is deprecated in favour of .find" do
+      VCR.use_cassette('fundamentals_aapl') do
+        _{Eodhd::Fundamentals.all(api_token: api_token, exchange_code: 'US', symbol: 'AAPL')}.must_output(nil, /Fundamentals_test\.rb:\d+: warning: Eodhd::Fundamentals\.all is deprecated: use Eodhd::Fundamentals\.find\./)
+      end
+    end
+
+    it "still returns an Eodhd::Fundamentals object" do
+      VCR.use_cassette('fundamentals_aapl') do
+        fundamentals = nil
+        capture_io{fundamentals = Eodhd::Fundamentals.all(api_token: api_token, exchange_code: 'US', symbol: 'AAPL')}
+        _(fundamentals).must_be_kind_of(Eodhd::Fundamentals)
+        _(fundamentals.symbol).must_equal('AAPL')
+        _(fundamentals.general).must_be_kind_of(Eodhd::Fundamentals::General)
       end
     end
   end
