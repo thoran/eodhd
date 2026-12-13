@@ -5,7 +5,12 @@ class Eodhd
   class EodBulkLastDay
     class << self
       def all(client: nil, api_token: nil, exchange_code:, date:)
-        load(client: client, api_token: api_token, exchange_code: exchange_code, date:)
+        load(
+          client: client,
+          api_token: api_token,
+          exchange_code: exchange_code,
+          date: date
+        )
       end
 
       private

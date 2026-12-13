@@ -2,6 +2,17 @@
 
 ## 20261213
 
+0.21.4: Name Client's default format and the valid periods and intervals as constants, and lay out each longer call to load one keyword to a line.
+
+1. + Eodhd::Client::DEFAULT_FORMAT
+2. ~ Eodhd::Client#do_request: A nil fmt is taken as DEFAULT_FORMAT, rather than 'json'.
+3. + Eodhd::Validations::VALID_PERIODS, VALID_INTERVALS
+4. ~ Eodhd::Validations#validate_period, #validate_interval: Check against VALID_PERIODS and VALID_INTERVALS, rather than local lists.
+5. ~ Eodhd::EodData.all, Eodhd::EodBulkLastDay.all, Eodhd::ExchangeSymbol.all, Eodhd::Fundamentals.find: Call load one keyword to a line, as Eodhd::Intraday.all does.
+6. ~ Eodhd::EodBulkLastDay.all: Passes date: date, rather than the shorthand date:.
+7. ~ test/Eodhd/Validations_test.rb: + tests that #validate_period accepts Eodhd::EodData::DEFAULT_PERIOD, that #validate_interval accepts every valid interval, and that each names the valid values when it rejects one.
+8. ~ Eodhd::VERSION: /0.21.3/0.21.4/
+
 0.21.3: ~ Eodhd#intraday, #eod_data: Given no exchange or period, they ask for the model class's default, rather than none.
 
 1. + Eodhd::Intraday::DEFAULT_EXCHANGE_CODE

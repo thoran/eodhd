@@ -7,7 +7,15 @@ class Eodhd
 
     class << self
       def all(client: nil, api_token: nil, exchange_code:, symbol:, period: nil, from: nil, to: nil)
-        load(client: client, api_token: api_token, exchange_code: exchange_code, symbol: symbol, period: period || DEFAULT_PERIOD, from: from, to: to)
+        load(
+          client: client,
+          api_token: api_token,
+          exchange_code: exchange_code,
+          symbol: symbol,
+          period: period || DEFAULT_PERIOD,
+          from: from,
+          to: to
+        )
       end
 
       private

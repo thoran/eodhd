@@ -5,7 +5,11 @@ class Eodhd
   class ExchangeSymbol
     class << self
       def all(client: nil, api_token: nil, exchange_code: nil)
-        load(client: client, api_token: api_token, exchange_code: exchange_code)
+        load(
+          client: client,
+          api_token: api_token,
+          exchange_code: exchange_code
+        )
       end
 
       private

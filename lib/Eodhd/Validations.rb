@@ -3,6 +3,9 @@
 
 class Eodhd
   module Validations
+    VALID_PERIODS = %w[d w m]
+    VALID_INTERVALS = %w[1m 5m 15m 30m 1h 4h 1d 1w 1mo]
+
     def validate_arguments(exchange_code: nil, exchange_id: nil, symbol: nil, period: nil, interval: nil, from: nil, to: nil, date: nil)
       exchange_code ||= exchange_id
       validate_exchange_code(exchange_code)
@@ -33,17 +36,15 @@ class Eodhd
 
     def validate_period(period)
       return unless period
-      valid_periods = %w[d w m]
-      unless valid_periods.include?(period)
-        raise ArgumentError, "Invalid period '#{period}'. Must be one of: #{valid_periods.join(', ')}"
+      unless VALID_PERIODS.include?(period)
+        raise ArgumentError, "Invalid period '#{period}'. Must be one of: #{VALID_PERIODS.join(', ')}"
       end
     end
 
     def validate_interval(interval)
       return unless interval
-      valid_intervals = %w[1m 5m 15m 30m 1h 4h 1d 1w 1mo]
-      unless valid_intervals.include?(interval)
-        raise ArgumentError, "Invalid interval: #{interval}. Must be one of: #{valid_intervals.join(', ')}"
+      unless VALID_INTERVALS.include?(interval)
+        raise ArgumentError, "Invalid interval: #{interval}. Must be one of: #{VALID_INTERVALS.join(', ')}"
       end
     end
 

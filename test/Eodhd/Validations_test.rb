@@ -92,20 +92,39 @@ describe Eodhd::Validations do
       _{v.validate_period('h')}.must_raise(ArgumentError)
       _{v.validate_period('')}.must_raise(ArgumentError)
     end
+
+    it "names the valid periods when it rejects one" do
+      error = _{v.validate_period('h')}.must_raise(ArgumentError)
+      _(error.message).must_equal("Invalid period 'h'. Must be one of: d, w, m")
+    end
+
+    it "accepts Eodhd::EodData's default period" do
+      _{v.validate_period(Eodhd::EodData::DEFAULT_PERIOD)}.must_be_silent
+    end
   end
 
   describe "#validate_interval" do
     it "accepts valid intervals" do
       _{v.validate_interval('1m')}.must_be_silent
       _{v.validate_interval('5m')}.must_be_silent
+      _{v.validate_interval('15m')}.must_be_silent
+      _{v.validate_interval('30m')}.must_be_silent
       _{v.validate_interval('1h')}.must_be_silent
+      _{v.validate_interval('4h')}.must_be_silent
       _{v.validate_interval('1d')}.must_be_silent
+      _{v.validate_interval('1w')}.must_be_silent
+      _{v.validate_interval('1mo')}.must_be_silent
     end
 
     it "rejects invalid intervals" do
       _{v.validate_interval('2m')}.must_raise(ArgumentError)
       _{v.validate_interval('invalid')}.must_raise(ArgumentError)
       _{v.validate_interval('')}.must_raise(ArgumentError)
+    end
+
+    it "names the valid intervals when it rejects one" do
+      error = _{v.validate_interval('2m')}.must_raise(ArgumentError)
+      _(error.message).must_equal('Invalid interval: 2m. Must be one of: 1m, 5m, 15m, 30m, 1h, 4h, 1d, 1w, 1mo')
     end
   end
 

@@ -15,6 +15,7 @@ class Eodhd
   class Client
 
     API_HOST = 'eodhd.com'
+    DEFAULT_FORMAT = 'json'
 
     class << self
       def path_prefix
@@ -115,7 +116,7 @@ class Eodhd
 
     def do_request(verb:, path:, args: {})
       api_token = args[:api_token] || @api_token
-      fmt = args[:fmt] || 'json'
+      fmt = args[:fmt] || DEFAULT_FORMAT
       args.merge!(api_token: api_token, fmt: fmt)
       log_request(verb: verb, request_string: request_string(path), args: args) if use_logging?
       HTTP.send(verb.to_s.downcase, request_string(path), args)

@@ -19,7 +19,13 @@ class Eodhd
   class Fundamentals
     class << self
       def find(client: nil, api_token: nil, exchange_code:, symbol:, filter: nil)
-        load(client: client, api_token: api_token, exchange_code: exchange_code, symbol: symbol, filter: filter)
+        load(
+          client: client,
+          api_token: api_token,
+          exchange_code: exchange_code,
+          symbol: symbol,
+          filter: filter
+        )
       end
 
       def all(client: nil, api_token: nil, exchange_code:, symbol:, filter: nil)
