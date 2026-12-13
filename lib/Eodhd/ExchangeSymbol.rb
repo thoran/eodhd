@@ -10,7 +10,7 @@ class Eodhd
 
       private
 
-      def load(client: nil, api_token: nil, exchange_code: nil)
+      def load(client: nil, api_token: nil, exchange_code:)
         client ||= Client.new(api_token: api_token)
         client.exchange_symbol_list(exchange_code: exchange_code).collect do |symbol|
           self.new(

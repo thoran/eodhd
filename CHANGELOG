@@ -2,6 +2,12 @@
 
 ## 20261213
 
+0.21.2: ~ Eodhd::ExchangeSymbol.load and Eodhd::Intraday.load take exchange_code: as required, the default staying on .all alone.
+
+1. ~ Eodhd::ExchangeSymbol.load: exchange_code: is required, the endpoint having no list without one.
+2. ~ Eodhd::Intraday.load: exchange_code: is required. Its 'US' copied .all's default, and would go stale were that changed.
+3. ~ Eodhd::VERSION: /0.21.1/0.21.2/
+
 0.21.1: ~ Eodhd::Error: Pass the message to super, so as to_s and inspect give it, rather than the class name.
 
 1. ~ Eodhd::Error#initialize: Calls super(message), rather than setting @message, which Exception#to_s doesn't read.

@@ -18,7 +18,7 @@ class Eodhd
 
       private
 
-      def load(client: nil, api_token: nil, exchange_code: 'US', symbol:, interval:, from:, to:)
+      def load(client: nil, api_token: nil, exchange_code:, symbol:, interval:, from:, to:)
         client ||= Client.new(api_token: api_token)
         client.intraday(
           exchange_code: exchange_code,
