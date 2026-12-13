@@ -2,6 +2,15 @@
 
 ## 20261213
 
+0.21.3: ~ Eodhd#intraday, #eod_data: Given no exchange or period, they ask for the model class's default, rather than none.
+
+1. + Eodhd::Intraday::DEFAULT_EXCHANGE_CODE
+2. ~ Eodhd::Intraday.all: exchange_code: defaults to nil, and a nil one is taken as DEFAULT_EXCHANGE_CODE. Eodhd#intraday passed a nil one, which overrode the 'US' default, so the request named no exchange.
+3. + Eodhd::EodData::DEFAULT_PERIOD
+4. ~ Eodhd::EodData.all: period: defaults to nil, and a nil one is taken as DEFAULT_PERIOD. Eodhd#eod_data passed a nil one, which overrode the 'd' default, so the request named no period.
+5. ~ test/eodhd_test.rb: + tests that #intraday with no exchange and #eod_data with no period ask for the defaults.
+6. ~ Eodhd::VERSION: /0.21.2/0.21.3/
+
 0.21.2: ~ Eodhd::ExchangeSymbol.load and Eodhd::Intraday.load take exchange_code: as required, the default staying on .all alone.
 
 1. ~ Eodhd::ExchangeSymbol.load: exchange_code: is required, the endpoint having no list without one.

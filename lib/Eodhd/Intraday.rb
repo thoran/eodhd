@@ -3,12 +3,14 @@
 
 class Eodhd
   class Intraday
+    DEFAULT_EXCHANGE_CODE = 'US'
+
     class << self
-      def all(client: nil, api_token: nil, exchange_code: 'US', symbol:, interval:, from: nil, to: nil)
+      def all(client: nil, api_token: nil, exchange_code: nil, symbol:, interval:, from: nil, to: nil)
         load(
           client: client,
           api_token: api_token,
-          exchange_code: exchange_code,
+          exchange_code: exchange_code || DEFAULT_EXCHANGE_CODE,
           symbol: symbol,
           interval: interval,
           from: from,

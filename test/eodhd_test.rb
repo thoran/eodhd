@@ -37,6 +37,14 @@ describe Eodhd do
         _(eod_data.first).must_be_kind_of(Eodhd::EodData)
       end
     end
+
+    it "asks for Eodhd::EodData's default period when given none" do
+      VCR.use_cassette('eodhd_eod_data') do
+        eod_data = eodhd.eod_data(exchange_code: 'AU', symbol: 'BHP')
+        _(eod_data).wont_be_empty
+        _(eod_data.first).must_be_kind_of(Eodhd::EodData)
+      end
+    end
   end
 
   describe "#eod_bulk_last_day" do
@@ -55,6 +63,14 @@ describe Eodhd do
       VCR.use_cassette('eodhd_intraday') do
         intraday_data = eodhd.intraday(exchange_code: 'US', symbol: 'AAPL', interval: '5m')
         _(intraday_data).must_be_kind_of(Array)
+        _(intraday_data).wont_be_empty
+        _(intraday_data.first).must_be_kind_of(Eodhd::Intraday)
+      end
+    end
+
+    it "asks for Eodhd::Intraday's default exchange when given none" do
+      VCR.use_cassette('eodhd_intraday') do
+        intraday_data = eodhd.intraday(symbol: 'AAPL', interval: '5m')
         _(intraday_data).wont_be_empty
         _(intraday_data.first).must_be_kind_of(Eodhd::Intraday)
       end

@@ -3,9 +3,11 @@
 
 class Eodhd
   class EodData
+    DEFAULT_PERIOD = 'd'
+
     class << self
-      def all(client: nil, api_token: nil, exchange_code:, symbol:, period: 'd', from: nil, to: nil)
-        load(client: client, api_token: api_token, exchange_code: exchange_code, symbol: symbol, period: period, from: from, to: to)
+      def all(client: nil, api_token: nil, exchange_code:, symbol:, period: nil, from: nil, to: nil)
+        load(client: client, api_token: api_token, exchange_code: exchange_code, symbol: symbol, period: period || DEFAULT_PERIOD, from: from, to: to)
       end
 
       private
