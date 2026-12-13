@@ -2,6 +2,12 @@
 
 ## 20261213
 
+0.21.5: ~ Eodhd::Validations#validate_arguments: Validate date:, which it took and then ignored.
+
+1. ~ Eodhd::Validations#validate_arguments: + validate_date(date), so eod_bulk_last_day refuses an invalid date rather than sending it.
+2. ~ test/Eodhd/Validations_test.rb: + tests that #validate_arguments refuses an invalid date: and accepts a valid one, as a String or a Date.
+3. ~ Eodhd::VERSION: /0.21.4/0.21.5/
+
 0.21.4: Name Client's default format and the valid periods and intervals as constants, and lay out each longer call to load one keyword to a line.
 
 1. + Eodhd::Client::DEFAULT_FORMAT

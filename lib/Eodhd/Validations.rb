@@ -14,6 +14,7 @@ class Eodhd
       validate_interval(interval)
       validate_date(from, 'from')
       validate_date(to, 'to')
+      validate_date(date)
       validate_date_range(from, to)
     end
 

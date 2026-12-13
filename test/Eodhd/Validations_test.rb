@@ -44,6 +44,15 @@ describe Eodhd::Validations do
       _{v.validate_arguments(to: '2024-02-30')}.must_raise(ArgumentError)
     end
 
+    it "raises ArgumentError for invalid date" do
+      _{v.validate_arguments(date: '2024-02-30')}.must_raise(ArgumentError)
+    end
+
+    it "accepts a valid date" do
+      _{v.validate_arguments(date: '2024-09-30')}.must_be_silent
+      _{v.validate_arguments(date: Date.new(2024, 9, 30))}.must_be_silent
+    end
+
     it "raises ArgumentError for reversed date range" do
       _{v.validate_arguments(from: '2024-12-31', to: '2024-01-01')}.must_raise(ArgumentError)
     end
