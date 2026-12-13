@@ -2,6 +2,17 @@
 
 ## 20261213
 
+0.22.0: Validate intraday's from: and to: as Unix timestamps, through a validate_range which Eodhd::Validations::Intraday overrides.
+
+1. + Eodhd::Validations#validate_range: Validates from and to as dates, and that from isn't after to.
+2. ~ Eodhd::Validations#validate_arguments: Validates from: and to: with validate_range.
+3. + Eodhd::Validations::Intraday: Eodhd::Validations, with #validate_range overridden to take Unix timestamps.
+4. ~ Eodhd::Client#intraday: Validates through Eodhd::Validations::Intraday. Checked as dates, every timestamp was refused, so no range could be asked for.
+5. ~ test/Eodhd/Client_test.rb: + tests that #intraday sends from and to as Unix timestamps, and refuses one which isn't, or a from after to.
+6. ~ test/Eodhd/Validations_test.rb: + a test that #validate_range validates from and to as dates.
+7. + test/Eodhd/Validations/Intraday_test.rb
+8. ~ Eodhd::VERSION: /0.21.5/0.22.0/
+
 0.21.5: ~ Eodhd::Validations#validate_arguments: Validate date:, which it took and then ignored.
 
 1. ~ Eodhd::Validations#validate_arguments: + validate_date(date), so eod_bulk_last_day refuses an invalid date rather than sending it.

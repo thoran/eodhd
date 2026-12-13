@@ -12,10 +12,8 @@ class Eodhd
       validate_symbol(symbol)
       validate_period(period)
       validate_interval(interval)
-      validate_date(from, 'from')
-      validate_date(to, 'to')
+      validate_range(from, to)
       validate_date(date)
-      validate_date_range(from, to)
     end
 
     def validate_exchange_code(exchange_code)
@@ -66,6 +64,12 @@ class Eodhd
       else
         raise ArgumentError, "Invalid #{param_name}. Must be String in 'yyyy-mm-dd' format or Date object"
       end
+    end
+
+    def validate_range(from, to)
+      validate_date(from, 'from')
+      validate_date(to, 'to')
+      validate_date_range(from, to)
     end
 
     def validate_date_range(from, to)

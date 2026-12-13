@@ -150,6 +150,14 @@ describe Eodhd::Validations do
     end
   end
 
+  describe "#validate_range" do
+    it "validates from and to as dates" do
+      _{v.validate_range('2024-01-01', '2024-12-31')}.must_be_silent
+      _{v.validate_range(1696118400, nil)}.must_raise(ArgumentError)
+      _{v.validate_range('2024-12-31', '2024-01-01')}.must_raise(ArgumentError)
+    end
+  end
+
   describe "#validate_date_range" do
     it "accepts valid date ranges" do
       _{v.validate_date_range('2024-01-01','2024-12-31')}.must_be_silent

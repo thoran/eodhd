@@ -10,6 +10,7 @@ require_relative './DefaultLogger'
 require_relative './Error'
 require_relative '../Hash/x_www_form_urlencode'
 require_relative './Validations'
+require_relative './Validations/Intraday'
 
 class Eodhd
   class Client
@@ -58,7 +59,7 @@ class Eodhd
     end
 
     def intraday(exchange_code:, symbol:, interval:, from: nil, to: nil)
-      validate_arguments(
+      Validations::Intraday.validate_arguments(
         exchange_code: exchange_code,
         symbol: symbol,
         interval: interval,
