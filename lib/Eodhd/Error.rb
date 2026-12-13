@@ -3,14 +3,14 @@
 
 class Eodhd
   class Error < RuntimeError
-    attr_reader :code, :message, :body
+    attr_reader :code, :body
 
     private
 
     def initialize(code:, message:, body:)
       @code = code
-      @message = message
       @body = body
+      super(message)
     end
   end
 end

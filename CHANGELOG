@@ -1,5 +1,16 @@
 # eodhd/CHANGELOG
 
+## 20261213
+
+0.21.1: ~ Eodhd::Error: Pass the message to super, so as to_s and inspect give it, rather than the class name.
+
+1. ~ Eodhd::Error#initialize: Calls super(message), rather than setting @message, which Exception#to_s doesn't read.
+2. ~ Eodhd::Error: - attr_reader :message, Exception#message now giving it.
+3. + test/Eodhd/Error_test.rb: The message, to_s, interpolation and inspect each give the message; code and body are kept; and it is still a RuntimeError.
+4. ~ test/Eodhd/VERSION_test.rb: Its assertions take their arguments in parentheses, as the rest of the tests do.
+5. ~ Eodhd::VERSION: /0.21.0/0.21.1/
+
+
 ## 20261210
 
 0.21.0: Rename Eodhd::Fundamentals.all to .find, since it returns one Fundamentals rather than a list.

@@ -5,7 +5,7 @@ require_relative '../helper'
 describe Eodhd do
   describe "VERSION" do
     it "is a string" do
-      _(Eodhd::VERSION).must_be_instance_of String
+      _(Eodhd::VERSION).must_be_instance_of(String)
     end
 
     it "is three numbers separated by dots" do
@@ -14,7 +14,7 @@ describe Eodhd do
 
     it "matches the newest entry in the CHANGELOG" do
       changelog = File.read(File.expand_path('../../CHANGELOG', __dir__))
-      _(changelog[/^(\d+\.\d+\.\d+):/, 1]).must_equal Eodhd::VERSION
+      _(changelog[/^(\d+\.\d+\.\d+):/, 1]).must_equal(Eodhd::VERSION)
     end
   end
 end
