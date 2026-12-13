@@ -84,6 +84,26 @@ describe Eodhd::Client do
         _{client.intraday(exchange_code: 'US', symbol: 'AAPL', interval: '5m')}.must_raise(Eodhd::Error)
       end
     end
+
+    it "sends from and to as Unix timestamps" do
+      VCR.turned_off do
+        request = stub_request(:get, 'https://eodhd.com/api/intraday/AAPL.US')
+          .with(query: {api_token: api_token, fmt: 'json', interval: '1h', from: '1696118400', to: '1696550400'})
+          .to_return(body: '[]')
+        client.intraday(exchange_code: 'US', symbol: 'AAPL', interval: '1h', from: 1696118400, to: 1696550400)
+        assert_requested(request)
+      end
+    end
+
+    it "raises ArgumentError for a from or to which isn't a Unix timestamp" do
+      error = _{client.intraday(exchange_code: 'US', symbol: 'AAPL', interval: '1h', from: '2023-10-01')}.must_raise(ArgumentError)
+      _(error.message).must_equal("Invalid from '2023-10-01'. Must be a Unix timestamp: a non-negative Integer")
+    end
+
+    it "raises ArgumentError for a from after to" do
+      error = _{client.intraday(exchange_code: 'US', symbol: 'AAPL', interval: '1h', from: 1696550400, to: 1696118400)}.must_raise(ArgumentError)
+      _(error.message).must_equal('from (1696550400) cannot be after to (1696118400)')
+    end
   end
 
   describe "#fundamentals" do
